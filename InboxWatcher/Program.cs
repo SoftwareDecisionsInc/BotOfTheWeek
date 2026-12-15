@@ -1299,10 +1299,10 @@ static class Program
             .ToGPALObject();
 
         mail.WithSMTPServerName(TextOf(smtpHostInput))
-            .WithSMTPPortNum(PortFrom(smtpPortInput, 587))
+            .WithSMTPPortNum(PortFrom(smtpPortInput, mail.SMTPPortNum))
             .WithAcceptAnyCertificate(anyCertBox.Checked)
             .WithIMAPServerName(TextOf(imapHostInput))
-            .WithIMAPPortNum(PortFrom(imapPortInput, 993))
+            .WithIMAPPortNum(PortFrom(imapPortInput, mail.IMAPPortNum))
             .WithCredentials(login);
 
         // an address is parsed when it is set, so an empty one is left unset
